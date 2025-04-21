@@ -10,6 +10,7 @@ brew "docker-credential-helper" # Platform keystore credential helper for Docker
 brew "oh-my-posh" # Prompt theme engine for any shell
 brew "k9s" # Kubernetes CLI to manage your clusters in style
 brew "kubernetes-cli" # A command-line tool for communicating with a Kubernetes cluster's control plane, using the Kubernetes API
+brew "mas" # Mac App Store command-line interface
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 
 # GUI apps

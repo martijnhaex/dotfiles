@@ -23,3 +23,6 @@ cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
 cask "rectangle" # Move and resize windows using keyboard shortcuts or snap areas
 cask "slack" # Team communication and collaboration software
 cask "zerotier-one" # Mesh VPN client
+
+# Mac App Store apps
+mas "WireGuard", id: 1451685025 # Fast, modern, secure VPN

@@ -7,6 +7,7 @@ brew "colima" # Container runtimes on MacOS (and Linux) with minimal setup
 brew "docker" # Accelerate how you build, shard, and run applications
 brew "docker-compose" # Isolated development environments using Docker
 brew "docker-credential-helper" # Platform keystore credential helper for Docker
+brew "oh-my-posh" # Prompt theme engine for any shell
 brew "k9s" # Kubernetes CLI to manage your clusters in style
 brew "kubernetes-cli" # A command-line tool for communicating with a Kubernetes cluster's control plane, using the Kubernetes API
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems

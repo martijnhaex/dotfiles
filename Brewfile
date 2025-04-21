@@ -22,6 +22,7 @@ brew "resvg" # SVG rendering tool and library
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
+brew "thefuck" # Programmatically correct mistyped console commands
 brew "yazi" # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "zoxide" # Shell extension to navigate your filesystem faster
 

@@ -7,6 +7,7 @@ brew "colima" # Container runtimes on MacOS (and Linux) with minimal setup
 brew "docker" # Accelerate how you build, shard, and run applications
 brew "docker-compose" # Isolated development environments using Docker
 brew "docker-credential-helper" # Platform keystore credential helper for Docker
+brew "eza" # Modern, maintained replacement for ls
 brew "fd" # Simple, fast and user-friendly alternative to find
 brew "ffmpeg" # Play, record, convert, and stream audio and video
 brew "fzf" # Command-line fuzzy finder written in Go

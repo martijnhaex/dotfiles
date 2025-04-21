@@ -24,6 +24,7 @@ brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple S
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
 brew "thefuck" # Programmatically correct mistyped console commands
 brew "yazi" # Blazing fast terminal file manager written in Rust, based on async I/O
+brew "zinit" # Flexible and fast zsh plugin manager
 brew "zoxide" # Shell extension to navigate your filesystem faster
 
 # GUI apps

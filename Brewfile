@@ -14,6 +14,7 @@ brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple S
 
 # GUI apps
 cask "1password" # Password manager
+cask "brave-browser" # Web browser focusing on privacy
 cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way
 cask "microsoft-outlook" # Email client

@@ -2,6 +2,7 @@
 tap "sdkman/tap"
 
 # CLI tools
+brew "azure-cli" # A cross-platform command-line tool for managing Azure resources with scripts or interactive commands
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 
 # GUI apps

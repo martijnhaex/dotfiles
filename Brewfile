@@ -4,6 +4,9 @@ tap "sdkman/tap"
 # CLI tools
 brew "azure-cli" # A cross-platform command-line tool for managing Azure resources with scripts or interactive commands
 brew "colima" # Container runtimes on MacOS (and Linux) with minimal setup
+brew "docker" # Accelerate how you build, shard, and run applications
+brew "docker-compose" # Isolated development environments using Docker
+brew "docker-credential-helper" # Platform keystore credential helper for Docker
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 
 # GUI apps

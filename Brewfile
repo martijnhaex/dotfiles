@@ -1,3 +1,9 @@
+# Taps
+tap "sdkman/tap"
+
+# CLI tools
+brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
+
 # GUI apps
 cask "1password" # Password manager
 cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration

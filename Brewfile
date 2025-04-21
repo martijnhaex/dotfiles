@@ -16,5 +16,6 @@ brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple S
 cask "1password" # Password manager
 cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way
+cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
 cask "rectangle" # Move and resize windows using keyboard shortcuts or snap areas
 cask "zerotier-one" # Mesh VPN client

@@ -33,6 +33,7 @@ cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that u
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way
 cask "microsoft-outlook" # Email client
 cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
+cask "prosys-opc-ua-browser" # Browse and visualise data from OPC UA servers
 cask "rectangle" # Move and resize windows using keyboard shortcuts or snap areas
 cask "slack" # Team communication and collaboration software
 cask "zerotier-one" # Mesh VPN client

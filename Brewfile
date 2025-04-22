@@ -20,6 +20,7 @@ brew "kubernetes-cli" # A command-line tool for communicating with a Kubernetes 
 brew "mas" # Mac App Store command-line interface
 brew "n" # Node version management
 brew "poppler" # PDF rendering library (based on the xpdf-3.0 code base)
+brew "pyenv" # Python version management
 brew "resvg" # SVG rendering tool and library
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems

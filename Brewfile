@@ -43,6 +43,7 @@ cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
 cask "prosys-opc-ua-browser" # Browse and visualise data from OPC UA servers
 cask "rectangle" # Move and resize windows using keyboard shortcuts or snap areas
 cask "slack" # Team communication and collaboration software
+cask "spotify" # Music streaming service
 cask "zerotier-one" # Mesh VPN client
 
 # Mac App Store apps

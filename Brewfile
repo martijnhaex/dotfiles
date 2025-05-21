@@ -31,6 +31,7 @@ brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
 brew "telnet" # User interface to the TELNET protocol
 brew "thefuck" # Programmatically correct mistyped console commands
 brew "uv" # Extremely fast Python package installer and resolver, written in Rust
+brew "watch" # Executes a program periodically, showing output fullscreen
 brew "yazi" # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "zinit" # Flexible and fast zsh plugin manager
 brew "zoxide" # Shell extension to navigate your filesystem faster

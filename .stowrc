@@ -1,0 +1,5 @@
+--ignore=.idea
+--ignore=.stowrc
+--ignore=bootstrap.sh
+--ignore=Brewfile
+--ignore=DS_Store

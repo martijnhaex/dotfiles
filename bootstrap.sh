@@ -22,3 +22,6 @@ brew bundle install
 # Remove outdated versions of formulae and casks from the cellar
 # Besides, this will run `brew autoremove` to remove all the hanging, no longer needed packages
 brew cleanup --prune=all
+
+# Use GNU Stow to symlink dotfiles from package directories into the home directory
+stow .

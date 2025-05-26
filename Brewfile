@@ -28,6 +28,7 @@ brew "resvg" # SVG rendering tool and library
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
+brew "stow" # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "telnet" # User interface to the TELNET protocol
 brew "thefuck" # Programmatically correct mistyped console commands
 brew "uv" # Extremely fast Python package installer and resolver, written in Rust

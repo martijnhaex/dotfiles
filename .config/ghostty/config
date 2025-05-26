@@ -1,0 +1,10 @@
+background-opacity = 0.96
+
+copy-on-select = clipboard
+
+font-family = MesloLGL Nerd Font Mono
+font-size = 8
+
+macos-titlebar-style = transparent
+
+mouse-hide-while-typing = true

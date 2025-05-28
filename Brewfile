@@ -13,6 +13,7 @@ brew "fd" # Simple, fast and user-friendly alternative to find
 brew "ffmpeg" # Play, record, convert, and stream audio and video
 brew "fzf" # Command-line fuzzy finder written in Go
 brew "gh" # GitHub command-line tool
+brew "helm" # Kubernetes package manager
 brew "imagemagick" # Tools and libraries to manipulate images in many formats
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "oh-my-posh" # Prompt theme engine for any shell

@@ -18,6 +18,7 @@ brew "imagemagick" # Tools and libraries to manipulate images in many formats
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "oh-my-posh" # Prompt theme engine for any shell
 brew "k9s" # Kubernetes CLI to manage your clusters in style
+brew "kind" # Run local Kubernetes cluster in Docker
 brew "kubernetes-cli" # A command-line tool for communicating with a Kubernetes cluster's control plane, using the Kubernetes API
 brew "mas" # Mac App Store command-line interface
 brew "maven" # Java-based project management

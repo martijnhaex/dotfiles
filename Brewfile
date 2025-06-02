@@ -32,6 +32,7 @@ brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple S
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
 brew "stow" # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "telnet" # User interface to the TELNET protocol
+brew "terraform" # Tool to build, change, and version infrastructure
 brew "thefuck" # Programmatically correct mistyped console commands
 brew "uv" # Extremely fast Python package installer and resolver, written in Rust
 brew "watch" # Executes a program periodically, showing output fullscreen

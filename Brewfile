@@ -52,6 +52,7 @@ cask "microsoft-outlook" # Email client
 cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
 cask "microsoft-word" # Word processor
 cask "obsidian" # Knowledge base that works on top of a local folder of plain text Markdown files
+cask "openvpn-connect" # Client program for the OpenVPN Access Server
 cask "prosys-opc-ua-browser" # Browse and visualise data from OPC UA servers
 cask "rectangle" # Move and resize windows using keyboard shortcuts or snap areas
 cask "slack" # Team communication and collaboration software

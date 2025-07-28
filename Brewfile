@@ -22,12 +22,14 @@ brew "oh-my-posh" # Prompt theme engine for any shell
 brew "k9s" # Kubernetes CLI to manage your clusters in style
 brew "kind" # Run local Kubernetes cluster in Docker
 brew "kubernetes-cli" # A command-line tool for communicating with a Kubernetes cluster's control plane, using the Kubernetes API
+brew "lima-additional-guestagents" # Additional guest agents for Lima
 brew "mas" # Mac App Store command-line interface
 brew "maven" # Java-based project management
 brew "mbpoll" # Command-line utility to communicate with ModBus slave (RTU or TCP)
 brew "n" # Node version management
 brew "poppler" # PDF rendering library (based on the xpdf-3.0 code base)
 brew "pyenv" # Python version management
+brew "qemu" # Generic machine emulator and virtualizer
 brew "resvg" # SVG rendering tool and library
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems

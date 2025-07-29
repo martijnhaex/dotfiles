@@ -51,6 +51,7 @@ cask "1password" # Password manager
 cask "1password-cli" # Command-line interface for 1Password
 cask "angry-ip-scanner" # Fast and friendly network scanner
 cask "brave-browser" # Web browser focusing on privacy
+cask "bruno" # Open source IDE for exploring and testing API
 cask "font-symbols-only-nerd-font" # Symbols Nerd Font (Symbols Only)
 cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way

@@ -23,5 +23,9 @@ brew bundle install
 # Besides, this will run `brew autoremove` to remove all the hanging, no longer needed packages
 brew cleanup --prune=all
 
+# Remove all Homebrew packages, casks, and taps not listed in the Brewfile
+# WARNING: This is a destructive action — it will uninstall anything not declared in the Brewfile
+brew bundle cleanup --force
+
 # Use GNU Stow to symlink dotfiles from package directories into the home directory
 stow .

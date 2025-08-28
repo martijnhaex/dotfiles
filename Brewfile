@@ -36,6 +36,7 @@ brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
 brew "shc" # Shell Script Compiler
+brew "sshpass" # Non-interactive SSH password auth
 brew "stow" # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "telnet" # User interface to the TELNET protocol
 brew "terraform" # Tool to build, change, and version infrastructure

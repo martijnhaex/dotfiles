@@ -43,6 +43,7 @@ brew "terraform" # Tool to build, change, and version infrastructure
 brew "thefuck" # Programmatically correct mistyped console commands
 brew "uv" # Extremely fast Python package installer and resolver, written in Rust
 brew "watch" # Executes a program periodically, showing output fullscreen
+brew "websocat" # Command-line client for WebSockets
 brew "yazi" # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yt-dlp" # Feature-rich command-line audio/video downloader
 brew "zinit" # Flexible and fast zsh plugin manager

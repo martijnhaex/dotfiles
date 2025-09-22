@@ -61,6 +61,7 @@ cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that u
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way
 cask "font-meslo-lg-nerd-font" # MesloLG Nerd Font families (Meslo LG)
 cask "logi-options+" #Software for Logitech devices
+cask "microsoft-excel" # Spreadsheet software
 cask "microsoft-outlook" # Email client
 cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
 cask "microsoft-word" # Word processor

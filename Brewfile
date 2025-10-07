@@ -1,5 +1,6 @@
 # Taps
 tap "sdkman/tap"
+tap "snyk/tap"
 
 # CLI tools
 brew "asdf" # Extendable version manager with support for Ruby, Node.js, Erlang & more
@@ -37,6 +38,7 @@ brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
 brew "shc" # Shell Script Compiler
+brew "snyk" # Scans and monitors projects for security vulnerabilities
 brew "sshpass" # Non-interactive SSH password auth
 brew "stow" # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "telnet" # User interface to the TELNET protocol

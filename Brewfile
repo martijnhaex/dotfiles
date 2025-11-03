@@ -67,6 +67,7 @@ cask "microsoft-excel" # Spreadsheet software
 cask "microsoft-outlook" # Email client
 cask "microsoft-teams" # Meet, chat, call and collaborate in just one place
 cask "microsoft-word" # Word processor
+cask "notion" # App to write, plan, collaborate, and get organised
 cask "obsidian" # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "openvpn-connect" # Client program for the OpenVPN Access Server
 cask "prosys-opc-ua-browser" # Browse and visualise data from OPC UA servers

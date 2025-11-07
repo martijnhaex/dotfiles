@@ -10,6 +10,7 @@ brew "cbc" # Mixed integer linear programming solver
 brew "chipmk/tap/docker-mac-net-connect" # Connect directly to Docker-for-Mac containers via IP address 🐳 💻
 brew "colima" # Container runtimes on MacOS (and Linux) with minimal setup
 brew "docker" # Accelerate how you build, shard, and run applications
+brew "docker-buildx" # Docker CLI plugin for extended build capabilities with BuildKit
 brew "docker-compose" # Isolated development environments using Docker
 brew "docker-credential-helper" # Platform keystore credential helper for Docker
 brew "eza" # Modern, maintained replacement for ls

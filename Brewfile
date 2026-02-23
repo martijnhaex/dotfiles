@@ -21,6 +21,7 @@ brew "gh" # GitHub command-line tool
 brew "git-cliff" # Highly customizable changelog generator
 brew "helm" # Kubernetes package manager
 brew "imagemagick" # Tools and libraries to manipulate images in many formats
+brew "jmeter" # Load testing and performance measurement application
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "oh-my-posh" # Prompt theme engine for any shell
 brew "k9s" # Kubernetes CLI to manage your clusters in style

@@ -33,6 +33,7 @@ brew "mas" # Mac App Store command-line interface
 brew "maven" # Java-based project management
 brew "mbpoll" # Command-line utility to communicate with ModBus slave (RTU or TCP)
 brew "n" # Node version management
+brew "openapi-generator" # Generate clients, server & docs from an OpenAPI spec (v2, v3)
 brew "poppler" # PDF rendering library (based on the xpdf-3.0 code base)
 brew "pyenv" # Python version management
 brew "qemu" # Generic machine emulator and virtualizer

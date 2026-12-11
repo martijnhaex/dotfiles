@@ -101,4 +101,5 @@ cask "visualvm" # All-in-One Java Troubleshooting Tool
 cask "zerotier-one" # Mesh VPN client
 
 # Mac App Store apps
+mas "Azure VPN Client", id: 1553936137 # Lets you connect to Azure securely from anywhere
 mas "WireGuard", id: 1451685025 # Fast, modern, secure VPN

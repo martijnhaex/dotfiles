@@ -96,6 +96,7 @@ cask "rectangle" # Move and resize windows using keyboard shortcuts or snap area
 cask "slack" # Team communication and collaboration software
 cask "spotify" # Music streaming service
 cask "whatsapp" # Native desktop client for WhatsApp
+cask "visual-studio-code" # Microsoft Visual Studio Code, VS Code
 cask "zerotier-one" # Mesh VPN client
 
 # Mac App Store apps

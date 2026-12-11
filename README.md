@@ -52,6 +52,8 @@ The Git configuration includes the chezmoi-managed ABB project config on custome
 
 The 1Password SSH agent configuration enables the Private vault on every device, the ABB vault on customer devices, and the Wild Goose vault on work devices. Edit `chezmoi/dot_config/1Password/ssh/agent.toml.tmpl` to change this. Stow ignores the 1Password directory, including any old or untracked files.
 
+On macOS 27, if `op vault list` reports that no accounts are configured despite the desktop app's CLI integration being enabled, open **System Settings > Privacy & Security > Files & Folders** and enable **Data shared by 1Password** for the terminal app (or the IDE when using its terminal). Quit and reopen that app, then retry. If the permission is not listed, run the command and allow access when macOS prompts. Authenticate with Touch ID or system authentication when prompted; manually adding the account is not necessary. See the [1Password troubleshooting guide](https://www.1password.dev/cli/app-integration/) for details.
+
 The Ghostty configuration is managed from `chezmoi/dot_config/ghostty/config`. Stow ignores the Ghostty directory, including any old or untracked files.
 
 The `.zprofile` template adds JetBrains Toolbox scripts to `PATH` on personal and work devices only.

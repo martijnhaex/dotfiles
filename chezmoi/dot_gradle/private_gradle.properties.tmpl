@@ -1,0 +1,14 @@
+####################
+## ABB E-Mobility ##
+####################
+
+azure.maven.repo.url=https://abbevci.pkgs.visualstudio.com/DS.SmartGatePlatform/_packaging/smartgate/maven/v1/
+azure.maven.user=abbevci
+azure.maven.password={{ onepasswordRead "op://ABB/dev.azure.com API Token/credential" }}
+
+###############
+## Enervalis ##
+###############
+
+enervalis.maven.user={{ onepasswordRead "op://ABB/Nexus/username" }}
+enervalis.maven.password={{ onepasswordRead "op://ABB/Nexus/password" }}

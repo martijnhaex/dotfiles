@@ -4,6 +4,7 @@
 --ignore=^\.ssh$
 --ignore=^\.config/1Password(/|$)
 --ignore=^\.config/uv(/|$)
+--ignore=^\.config/yazi(/|$)
 --ignore=^\.config/chezmoi(/|$)
 --ignore=^\.config/ghostty(/|$)
 --ignore=.stowrc

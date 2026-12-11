@@ -1,5 +1,6 @@
 # Add target paths to exclude from chezmoi as configurations are migrated.
 {{ if ne .device "customer" -}}
+.codex
 .config/uv
 .gradle/gradle.properties
 .ssh/ABB

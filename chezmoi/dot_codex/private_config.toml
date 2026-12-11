@@ -1,0 +1,8 @@
+model = "auto"
+model_provider = "managed_copilot"
+
+[model_providers.managed_copilot]
+name = "Managed CoPilot"
+base_url = "https://copilot.prd.ai.emobilityservices.net/v1"
+requires_openai_auth = true
+wire_api = "responses"

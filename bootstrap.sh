@@ -1,17 +1,42 @@
-#!/bin/sh
+#!/bin/bash
+
+set -e
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--install" ]; }; then
+  echo "Usage: bash bootstrap.sh [--install]" >&2
+  exit 1
+fi
+
+if [ "${1:-}" = "--install" ] && { [ -e "$HOME/dotfiles" ] || [ -L "$HOME/dotfiles" ]; }; then
+  echo "$HOME/dotfiles already exists. Move it before installing." >&2
+  exit 1
+fi
 
 ###################################
 ##          macos setup          ##
 ###################################
 
 # Check for Homebrew and install it when not found
-if ! command -v brew &> /dev/null; then
+if ! command -v brew > /dev/null 2>&1; then
   echo "Installing Homebrew"
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  /bin/bash -c "$installer"
 fi
 
 # Make sure we’re working with the latest version of Homebrew and its formulae
 brew update
+
+if [ "${1:-}" = "--install" ]; then
+  if ! brew list --versions git > /dev/null; then
+    brew install git
+  fi
+  "$(brew --prefix git)/bin/git" clone https://github.com/martijnhaex/dotfiles.git "$HOME/dotfiles"
+  cd "$HOME/dotfiles"
+else
+  cd "$(dirname "$0")"
+fi
 
 # Upgrade outdated already-installed formulae
 brew upgrade

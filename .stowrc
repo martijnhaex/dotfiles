@@ -1,5 +1,7 @@
 --ignore=.idea
 --ignore=.stowrc
 --ignore=bootstrap.sh
+--ignore=install.sh
 --ignore=Brewfile
+--ignore=README.md
 --ignore=DS_Store

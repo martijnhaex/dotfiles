@@ -61,6 +61,13 @@ if [ -L "$HOME/.ssh" ]; then
   exit 1
 fi
 
+for path in "$HOME/.config" "$HOME/.config/1Password" "$HOME/.config/1Password/ssh" "$HOME/.config/1Password/ssh/agent.toml"; do
+  if [ -L "$path" ]; then
+    echo "❌ $path is a symlink. Replace it with a real directory or file, preserving its contents, before applying chezmoi." >&2
+    exit 1
+  fi
+done
+
 echo "🔧 Applying chezmoi configuration..."
 chezmoi --source="$PWD" apply --less-interactive
 if ! chezmoi --source="$PWD" cat "$HOME/Brewfile" | cmp -s - "$HOME/Brewfile"; then

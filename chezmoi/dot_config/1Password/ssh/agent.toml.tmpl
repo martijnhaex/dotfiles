@@ -28,18 +28,13 @@
 #
 # More examples can be found here:
 #  https://developer.1password.com/docs/ssh/agent/config
-# [[ssh-keys]]
-# vault = "Private"
+[[ssh-keys]]
+vault = "Private"
 
-# [[ssh-keys]]
-# vault = "Employee"
-
+{{ if eq .device "customer" -}}
 [[ssh-keys]]
 vault = "ABB"
-
+{{ else if eq .device "work" -}}
 [[ssh-keys]]
-vault = "Jidoka"
-
-[[ssh-keys]]
-account = "The Human FACTORY"
-vault = "Client - LFW"
+vault = "Wild Goose"
+{{ end -}}

@@ -79,6 +79,7 @@ cask "claude-code" # Terminal-based AI coding assistant
 cask "codex" # OpenAI's coding agent that runs in your terminal
 cask "font-symbols-only-nerd-font" # Symbols Nerd Font (Symbols Only)
 cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration
+cask "jdk-mission-control" # Tools to manage, monitor, profile and troubleshoot Java applications
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way
 cask "font-meslo-lg-nerd-font" # MesloLG Nerd Font families (Meslo LG)
 cask "logi-options+" #Software for Logitech devices

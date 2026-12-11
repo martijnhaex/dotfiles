@@ -9,6 +9,7 @@ brew "async-profiler" # Sampling CPU & HEAP profiler for Java using AsyncGetCall
 brew "azure-cli" # A cross-platform command-line tool for managing Azure resources with scripts or interactive commands
 brew "bat" # Clone of cat(1) with syntax highlighting and Git integration
 brew "cbc" # Mixed integer linear programming solver
+brew "chezmoi" # Manage dotfiles across multiple machines
 brew "chipmk/tap/docker-mac-net-connect" # Connect directly to Docker-for-Mac containers via IP address 🐳 💻
 brew "colima" # Container runtimes on MacOS (and Linux) with minimal setup
 brew "dive" # Tool for exploring each layer in a docker image

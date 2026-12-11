@@ -27,6 +27,7 @@ brew "git-cliff" # Highly customizable changelog generator
 brew "helm" # Kubernetes package manager
 brew "herdr" # Agent multiplexer that lives in your terminal
 brew "imagemagick" # Tools and libraries to manipulate images in many formats
+brew "jbang" # Tool to create, edit and run self-contained source-only Java programs
 brew "jmeter" # Load testing and performance measurement application
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "oh-my-posh" # Prompt theme engine for any shell

@@ -32,6 +32,7 @@ brew "jmeter" # Load testing and performance measurement application
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "oh-my-posh" # Prompt theme engine for any shell
 brew "k9s" # Kubernetes CLI to manage your clusters in style
+brew "kcat" # Generic command-line non-JVM Apache Kafka producer and consumer
 brew "kind" # Run local Kubernetes cluster in Docker
 brew "kubernetes-cli" # A command-line tool for communicating with a Kubernetes cluster's control plane, using the Kubernetes API
 brew "lima-additional-guestagents" # Additional guest agents for Lima

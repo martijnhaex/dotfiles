@@ -76,6 +76,7 @@ cask "brave-browser" # Web browser focusing on privacy
 cask "bruno" # Open source IDE for exploring and testing API
 cask "caffeine" # Utility that prevents the system from going to sleep
 cask "claude-code" # Terminal-based AI coding assistant
+cask "codex" # OpenAI's coding agent that runs in your terminal
 cask "font-symbols-only-nerd-font" # Symbols Nerd Font (Symbols Only)
 cask "ghostty" # Fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration
 cask "jetbrains-toolbox" # Manage your Jetbrains IDEs the easy way

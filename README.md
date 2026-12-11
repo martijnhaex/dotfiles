@@ -10,7 +10,7 @@ Personal macOS dotfiles currently managed with [GNU Stow](https://www.gnu.org/so
 - Administrator access for Homebrew and applications that require it.
 - Sign in to the Mac App Store to install the apps listed in the Brewfile.
 - `~/dotfiles` must not already exist. Back up or move any existing dotfiles that conflict with the files in this repository; Stow will not overwrite them.
-1- Review any existing `~/Brewfile`, `~/.gitconfig`, `~/Work/ABB/Projects/.gitconfig`, `~/Work/WildGoose/Projects/.gitconfig`, `~/.ssh`, `~/.config/1Password/ssh/agent.toml`, `~/.config/uv/uv.toml`, `~/.config/yazi/yazi.toml`, and `~/.config/ghostty/config` configuration before installing; chezmoi may change them.
+1- Review any existing `~/Brewfile`, `~/.gitconfig`, `~/Work/ABB/Projects/.gitconfig`, `~/Work/WildGoose/Projects/.gitconfig`, `~/.ssh`, `~/.config/1Password/ssh/agent.toml`, `~/.config/uv/uv.toml`, `~/.config/yazi/yazi.toml`, `~/.config/ghostty/config`, and `~/.docker/config.json` configuration before installing; chezmoi may change them.
 
 ### Fresh install
 
@@ -26,7 +26,7 @@ The installer downloads the bootstrap script, which installs Homebrew, Git, and 
 
 ## Chezmoi migration
 
-The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, `.gitconfig`, `.zprofile`, SSH configuration, 1Password SSH agent configuration, the customer-only UV configuration, Yazi configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
+The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, `.gitconfig`, `.zprofile`, SSH configuration, 1Password SSH agent configuration, the customer-only UV configuration, Docker configuration, Yazi configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
 
 Once chezmoi is installed, initialize its local configuration:
 
@@ -58,6 +58,8 @@ The Ghostty configuration is managed from `chezmoi/dot_config/ghostty/config`. S
 
 The UV configuration is managed from `chezmoi/dot_config/uv/uv.toml.tmpl` on customer devices only. It reads the Azure DevOps feed token from the `op://ABB/dev.azure.com API Token/credential` 1Password reference; Stow ignores the UV directory, including any old or untracked files.
 
+The Docker configuration is managed from `chezmoi/dot_docker/config.json.tmpl`; it includes the three Azure registry auth entries on customer devices only. Stow ignores `.docker/config.json`.
+
 The Yazi configuration is managed from `chezmoi/dot_config/yazi/yazi.toml` on all devices. Stow ignores the Yazi directory, including any old or untracked files.
 
 The `.zprofile` template adds JetBrains Toolbox scripts to `PATH` on personal and work devices only.
@@ -82,6 +84,6 @@ A separate script runs `brew upgrade` before each full chezmoi apply, even when 
 
 Bundle installation uses normal output by default. Set `BREW_BUNDLE_VERBOSE=1` when running chezmoi or bootstrap to enable verbose output for the on-change script. Changing it alone does not trigger the script.
 
-Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents and any active agent sockets. Also replace any Stow symlinks at `~/.config/uv`, `~/.config/yazi`, or `~/.config/ghostty`, or their managed files, before applying; back up any local changes first. Bootstrap refuses to apply while `~/.ssh` or any component of the 1Password agent, UV, Yazi, or Ghostty configuration paths is a symlink; direct chezmoi applies require the same precaution. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
+Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config`, `~/.docker`, or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents and any active agent sockets. Also replace any Stow symlinks at `~/.config/uv`, `~/.config/yazi`, `~/.config/ghostty`, or `~/.docker/config.json`, or their managed files, before applying; back up any local changes first. Bootstrap refuses to apply while `~/.ssh`, `~/.docker`, `~/.docker/config.json`, or any component of the 1Password agent, UV, Yazi, or Ghostty configuration paths is a symlink; direct chezmoi applies require the same precaution. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
 
 After each migration, inspect `chezmoi --source="$HOME/dotfiles" diff` before applying. Do not switch the bootstrap away from Stow until the required configurations have been migrated and verified.

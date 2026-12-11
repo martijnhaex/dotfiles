@@ -2,6 +2,7 @@
 --ignore=^\.chezmoiroot$
 --ignore=^chezmoi$
 --ignore=^\.ssh$
+--ignore=^\.docker/config\.json$
 --ignore=^\.config/1Password(/|$)
 --ignore=^\.config/uv(/|$)
 --ignore=^\.config/yazi(/|$)

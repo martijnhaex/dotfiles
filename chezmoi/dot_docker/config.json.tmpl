@@ -1,0 +1,14 @@
+{
+  "auths": {
+{{ if eq .device "customer" }}
+    "crjupiterdevwe.azurecr.io": {},
+    "devenervaliswe.azurecr.io": {},
+    "terragatewayprodev.azurecr.io": {}
+{{ end }}
+  },
+  "credsStore": "osxkeychain",
+  "currentContext": "colima",
+  "cliPluginsExtraDirs": [
+    "/opt/homebrew/lib/docker/cli-plugins"
+  ]
+}

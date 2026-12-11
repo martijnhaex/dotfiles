@@ -1,6 +1,6 @@
 # Taps
 tap "chipmk/tap", trusted: true
-tap "sdkman/tap"
+tap "sdkman/tap", trusted: true
 tap "snyk/tap"
 
 # CLI tools

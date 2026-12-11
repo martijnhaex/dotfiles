@@ -1,56 +1,71 @@
 #!/bin/bash
 
-set -e
+set -eo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--install" ]; }; then
-  echo "Usage: bash bootstrap.sh [--install]" >&2
+  echo "⚠️ Usage: bash bootstrap.sh [--install]" >&2
   exit 1
 fi
 
 if [ "${1:-}" = "--install" ] && { [ -e "$HOME/dotfiles" ] || [ -L "$HOME/dotfiles" ]; }; then
-  echo "$HOME/dotfiles already exists. Move it before installing." >&2
+  echo "❌ $HOME/dotfiles already exists. Move it before installing." >&2
   exit 1
 fi
 
-###################################
-##          macos setup          ##
-###################################
-
-# Check for Homebrew and install it when not found
+# ---------------------------------------------------------
+# Homebrew
+# ---------------------------------------------------------
 if ! command -v brew > /dev/null 2>&1; then
-  echo "Installing Homebrew"
+  echo "🍺 Installing Homebrew..."
   installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   /bin/bash -c "$installer"
 fi
 
 # Make sure we’re working with the latest version of Homebrew and its formulae
+echo "🔄 Updating Homebrew..."
 brew update
 
 if [ "${1:-}" = "--install" ]; then
   if ! brew list --versions git > /dev/null; then
+    echo "📦 Installing Git..."
     brew install git
   fi
+  echo "📥 Cloning dotfiles..."
   "$(brew --prefix git)/bin/git" clone https://github.com/martijnhaex/dotfiles.git "$HOME/dotfiles"
   cd "$HOME/dotfiles"
 else
   cd "$(dirname "$0")"
 fi
 
-# Upgrade outdated already-installed formulae
-brew upgrade
+# ---------------------------------------------------------
+# Chezmoi
+# ---------------------------------------------------------
+if ! brew list --versions chezmoi > /dev/null; then
+  echo "🍺 Installing chezmoi..."
+  brew install chezmoi
+fi
 
-# Install dependencies from Brewfile
-brew bundle install
+if ! command -v chezmoi > /dev/null 2>&1; then
+  echo "❌ Chezmoi is not available on PATH." >&2
+  exit 1
+fi
+echo "✅ Chezmoi is available."
 
-# Remove outdated versions of formulae and casks from the cellar
-# Besides, this will run `brew autoremove` to remove all the hanging, no longer needed packages
-brew cleanup --prune=all
+echo "🔧 Initializing chezmoi..."
+chezmoi --source="$PWD" init
 
-# Remove all Homebrew packages, casks, and taps not listed in the Brewfile
-# WARNING: This is a destructive action — it will uninstall anything not declared in the Brewfile
-brew bundle cleanup --force
+echo "🔧 Applying chezmoi configuration..."
+chezmoi --source="$PWD" apply --less-interactive
+if ! chezmoi --source="$PWD" cat "$HOME/Brewfile" | cmp -s - "$HOME/Brewfile"; then
+  echo "❌ The managed Brewfile was not applied." >&2
+  exit 1
+fi
 
-# Use GNU Stow to symlink dotfiles from package directories into the home directory
+# ---------------------------------------------------------
+# Chezmoi
+# ---------------------------------------------------------
+echo "🔗 Linking remaining dotfiles with Stow..."
 stow .
+echo "✅ Dotfiles setup complete."

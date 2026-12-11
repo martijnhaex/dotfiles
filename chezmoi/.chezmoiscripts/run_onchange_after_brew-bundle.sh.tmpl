@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+brewfile={{ joinPath .chezmoi.destDir "Brewfile" | shellQuote }}
+expected_hash={{ includeTemplate "Brewfile.tmpl" . | sha256sum | shellQuote }}
+actual_hash=$(shasum -a 256 "$brewfile")
+
+if [ "${actual_hash%% *}" != "$expected_hash" ]; then
+  echo "⚠️ The managed Brewfile was not applied; refusing to run Homebrew." >&2
+  exit 1
+fi
+
+echo "📦 Installing Homebrew packages..."
+case "${BREW_BUNDLE_VERBOSE:-0}" in
+  1) brew bundle install --verbose --file="$brewfile" ;;
+  0) brew bundle install --file="$brewfile" ;;
+  *) echo "⚠️ BREW_BUNDLE_VERBOSE must be 0 or 1." >&2; exit 1 ;;
+esac
+echo "🧹 Removing outdated Homebrew versions..."
+brew cleanup --prune=all
+echo "⚠️ Removing Homebrew packages not listed in the Brewfile..."
+brew bundle cleanup --file="$brewfile" --force
+echo "✅ Homebrew bundle and cleanup complete."

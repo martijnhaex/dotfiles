@@ -10,6 +10,7 @@ Personal macOS dotfiles currently managed with [GNU Stow](https://www.gnu.org/so
 - Administrator access for Homebrew and applications that require it.
 - Sign in to the Mac App Store to install the apps listed in the Brewfile.
 - `~/dotfiles` must not already exist. Back up or move any existing dotfiles that conflict with the files in this repository; Stow will not overwrite them.
+- Review any existing `~/Brewfile` before installing; chezmoi will prompt before changing it.
 
 ### Fresh install
 
@@ -19,13 +20,13 @@ Run this single command in Terminal:
 script="$(curl -fsSL https://raw.githubusercontent.com/martijnhaex/dotfiles/main/install.sh)" && bash -c "$script"
 ```
 
-The installer downloads the bootstrap script, which installs Homebrew and Git if needed and clones the repository into `~/dotfiles`. It then updates and upgrades packages, installs the Brewfile, cleans up Homebrew, and uses Stow to link the dotfiles into your home directory. You may be prompted for passwords or installation confirmations.
+The installer downloads the bootstrap script, which installs Homebrew, Git, and chezmoi if needed and clones the repository into `~/dotfiles`. Bootstrap initializes chezmoi, applies all chezmoi-managed files and scripts, and uses Stow to link the remaining dotfiles into your home directory. Chezmoi upgrades Homebrew packages and installs the Brewfile when needed. You may be prompted for passwords or installation confirmations.
 
-> **Warning:** The bootstrap runs `brew bundle cleanup --force`, which uninstalls Homebrew packages, casks, and taps not listed in the Brewfile. It also runs `brew upgrade` and `brew cleanup --prune=all`, which can change or remove installed package versions. Review [install.sh](install.sh), [bootstrap.sh](bootstrap.sh), and [Brewfile](Brewfile) before running it.
+> **Warning:** Every full chezmoi apply runs `brew upgrade`, including when invoked by bootstrap. The on-change script runs `brew bundle cleanup --force`, which uninstalls Homebrew packages, casks, and taps not listed in the Brewfile, and `brew cleanup --prune=all`, which removes outdated versions. Review [install.sh](install.sh), [bootstrap.sh](bootstrap.sh), the [Brewfile template](chezmoi/Brewfile.tmpl), and the [chezmoi scripts](chezmoi/.chezmoiscripts/) before running them.
 
 ## Chezmoi migration
 
-The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. This directory currently contains no managed configuration, so Stow remains the active manager. The Brewfile is unchanged in structure and applies to all machines; device-specific application choices can be added later.
+The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile; Stow remains the active manager for the existing dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
 
 Once chezmoi is installed, initialize its local configuration:
 
@@ -52,6 +53,17 @@ chezmoi --source="$HOME/dotfiles" managed
 chezmoi --source="$HOME/dotfiles" diff
 ```
 
-Migrate configurations individually after reviewing them. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
+To update packages after changing `chezmoi/Brewfile.tmpl`, review the diff and apply the source state:
+
+```sh
+chezmoi --source="$HOME/dotfiles" diff
+chezmoi --source="$HOME/dotfiles" apply
+```
+
+A separate script runs `brew upgrade` before each full chezmoi apply, even when the Brewfile has not changed. An on-change script runs `brew bundle install`, `brew cleanup --prune=all`, and `brew bundle cleanup --force` after the Brewfile is applied, the first time and whenever its rendered contents change. **This removes packages not listed in the device's rendered Brewfile**, including manually installed packages and entries moved to another device's section. Bootstrap invokes both scripts; applying only `~/Brewfile` does not run them.
+
+Bundle installation uses normal output by default. Set `BREW_BUNDLE_VERBOSE=1` when running chezmoi or bootstrap to enable verbose output for the on-change script. Changing it alone does not trigger the script.
+
+Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
 
 After each migration, inspect `chezmoi --source="$HOME/dotfiles" diff` before applying. Do not switch the bootstrap away from Stow until the required configurations have been migrated and verified.

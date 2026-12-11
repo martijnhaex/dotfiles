@@ -52,6 +52,7 @@ brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple S
 brew "sevenzip" # 7-Zip is a file archiver with a high compression ratio
 brew "shc" # Shell Script Compiler
 brew "snyk" # Scans and monitors projects for security vulnerabilities
+brew "specify" # Toolkit to help you get started with Spec-Driven Development
 brew "sshpass" # Non-interactive SSH password auth
 brew "stow" # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "telnet" # User interface to the TELNET protocol

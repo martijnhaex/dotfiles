@@ -1,7 +1,7 @@
 # Taps
 tap "chipmk/tap", trusted: true
 tap "sdkman/tap", trusted: true
-tap "snyk/tap"
+tap "snyk/tap", trusted: true
 
 # CLI tools
 brew "asdf" # Extendable version manager with support for Ruby, Node.js, Erlang & more

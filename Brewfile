@@ -21,6 +21,7 @@ brew "fd" # Simple, fast and user-friendly alternative to find
 brew "ffmpeg" # Play, record, convert, and stream audio and video
 brew "fzf" # Command-line fuzzy finder written in Go
 brew "gawk" # GNU awk utility
+brew "gcviewer" # Java garbage collection visualization tool
 brew "gh" # GitHub command-line tool
 brew "git-cliff" # Highly customizable changelog generator
 brew "helm" # Kubernetes package manager

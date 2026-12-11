@@ -61,7 +61,7 @@ if [ -L "$HOME/.ssh" ]; then
   exit 1
 fi
 
-for path in "$HOME/.config" "$HOME/.config/1Password" "$HOME/.config/1Password/ssh" "$HOME/.config/1Password/ssh/agent.toml"; do
+for path in "$HOME/.config" "$HOME/.config/1Password" "$HOME/.config/1Password/ssh" "$HOME/.config/1Password/ssh/agent.toml" "$HOME/.config/ghostty" "$HOME/.config/ghostty/config"; do
   if [ -L "$path" ]; then
     echo "❌ $path is a symlink. Replace it with a real directory or file, preserving its contents, before applying chezmoi." >&2
     exit 1

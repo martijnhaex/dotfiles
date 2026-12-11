@@ -10,7 +10,7 @@ Personal macOS dotfiles currently managed with [GNU Stow](https://www.gnu.org/so
 - Administrator access for Homebrew and applications that require it.
 - Sign in to the Mac App Store to install the apps listed in the Brewfile.
 - `~/dotfiles` must not already exist. Back up or move any existing dotfiles that conflict with the files in this repository; Stow will not overwrite them.
-- Review any existing `~/Brewfile`, `~/.ssh`, and `~/.config/1Password/ssh/agent.toml` configuration before installing; chezmoi may change them.
+- Review any existing `~/Brewfile`, `~/.ssh`, `~/.config/1Password/ssh/agent.toml`, and `~/.config/ghostty/config` configuration before installing; chezmoi may change them.
 
 ### Fresh install
 
@@ -26,7 +26,7 @@ The installer downloads the bootstrap script, which installs Homebrew, Git, and 
 
 ## Chezmoi migration
 
-The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, SSH configuration, and 1Password SSH agent configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
+The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, SSH configuration, 1Password SSH agent configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
 
 Once chezmoi is installed, initialize its local configuration:
 
@@ -50,6 +50,8 @@ Chezmoi manages the existing general, ABB, and WildGoose public keys, but not pr
 
 The 1Password SSH agent configuration enables the Private vault on every device, the ABB vault on customer devices, and the Wild Goose vault on work devices. Edit `chezmoi/dot_config/1Password/ssh/agent.toml.tmpl` to change this. Stow ignores the 1Password directory, including any old or untracked files.
 
+The Ghostty configuration is managed from `chezmoi/dot_config/ghostty/config`. Stow ignores the Ghostty directory, including any old or untracked files.
+
 The default configuration is stored in `~/.config/chezmoi/chezmoi.toml`; if `~/.config` is a Stow link into this repository, that file will physically reside in the repository and should remain untracked.
 
 Inspect the current managed state without changing the home directory:
@@ -70,6 +72,6 @@ A separate script runs `brew upgrade` before each full chezmoi apply, even when 
 
 Bundle installation uses normal output by default. Set `BREW_BUNDLE_VERBOSE=1` when running chezmoi or bootstrap to enable verbose output for the on-change script. Changing it alone does not trigger the script.
 
-Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents and any active agent sockets. Bootstrap refuses to apply while `~/.ssh` or any component of the 1Password agent configuration path is a symlink; direct chezmoi applies require the same precaution. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
+Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents and any active agent sockets. Also replace any Stow symlink at `~/.config/ghostty` or `~/.config/ghostty/config` before applying; back up any local changes first. Bootstrap refuses to apply while `~/.ssh` or any component of the 1Password agent or Ghostty configuration paths is a symlink; direct chezmoi applies require the same precaution. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
 
 After each migration, inspect `chezmoi --source="$HOME/dotfiles" diff` before applying. Do not switch the bootstrap away from Stow until the required configurations have been migrated and verified.

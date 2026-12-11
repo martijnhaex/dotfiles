@@ -3,6 +3,7 @@
 --ignore=^chezmoi$
 --ignore=^\.ssh$
 --ignore=^\.config/1Password(/|$)
+--ignore=^\.config/ghostty(/|$)
 --ignore=.stowrc
 --ignore=bootstrap.sh
 --ignore=install.sh

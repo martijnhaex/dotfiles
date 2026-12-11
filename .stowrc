@@ -1,6 +1,7 @@
 --ignore=.idea
 --ignore=^\.chezmoiroot$
 --ignore=^chezmoi$
+--ignore=^\.ssh$
 --ignore=.stowrc
 --ignore=bootstrap.sh
 --ignore=install.sh

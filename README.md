@@ -10,7 +10,7 @@ Personal macOS dotfiles currently managed with [GNU Stow](https://www.gnu.org/so
 - Administrator access for Homebrew and applications that require it.
 - Sign in to the Mac App Store to install the apps listed in the Brewfile.
 - `~/dotfiles` must not already exist. Back up or move any existing dotfiles that conflict with the files in this repository; Stow will not overwrite them.
-- Review any existing `~/Brewfile` before installing; chezmoi will prompt before changing it.
+- Review any existing `~/Brewfile` and `~/.ssh` configuration before installing; chezmoi may change them.
 
 ### Fresh install
 
@@ -26,7 +26,7 @@ The installer downloads the bootstrap script, which installs Homebrew, Git, and 
 
 ## Chezmoi migration
 
-The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile; Stow remains the active manager for the existing dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
+The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile and SSH configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
 
 Once chezmoi is installed, initialize its local configuration:
 
@@ -43,6 +43,10 @@ Chezmoi detects the device from the Mac model and chip and stores it locally as 
 | `customer` | MacBook Air M2 |
 
 An unrecognized device prompts for a selection, which is remembered on later runs. Run `chezmoi --source="$HOME/dotfiles" init --prompt` to select again on an unrecognized device. Known model-and-chip combinations are always detected automatically; this assumes no two devices with the same combination need different profiles.
+
+SSH files are selected by the existing device profile: personal includes no organization-specific files, work includes the WildGoose public key, and customer includes the ABB configuration and public key. To change the selection, update the conditions in `chezmoi/private_dot_ssh/private_config.tmpl` and the matching file exclusions in `chezmoi/.chezmoiignore`. Disabling an organization removes its include from the managed SSH config but does not delete previously installed files: remove unwanted files manually after reviewing them. WildGoose currently has no host configuration.
+
+Chezmoi manages the existing general, ABB, and WildGoose public keys, but not private keys, known hosts, or SSH agent sockets. Restore any private keys separately. The SSH configuration uses the 1Password agent and retains the Colima include.
 
 The default configuration is stored in `~/.config/chezmoi/chezmoi.toml`; if `~/.config` is a Stow link into this repository, that file will physically reside in the repository and should remain untracked.
 
@@ -64,6 +68,6 @@ A separate script runs `brew upgrade` before each full chezmoi apply, even when 
 
 Bundle installation uses normal output by default. Set `BREW_BUNDLE_VERBOSE=1` when running chezmoi or bootstrap to enable verbose output for the on-change script. Changing it alone does not trigger the script.
 
-Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
+Migrate configurations individually after reviewing them. Bootstrap applies all chezmoi-managed files, including those added later. On existing installations, Stow may have symlinked whole directories such as `~/.config` or `~/.ssh` into this repository. Before applying chezmoi changes, back up and carefully replace those directory links with real directories, preserving their untracked contents and any active agent sockets. Bootstrap refuses to apply while `~/.ssh` is a symlink; direct chezmoi applies require the same precaution. Do not have both tools manage the same target. Review machine-specific state and sensitive files separately rather than importing entire directories.
 
 After each migration, inspect `chezmoi --source="$HOME/dotfiles" diff` before applying. Do not switch the bootstrap away from Stow until the required configurations have been migrated and verified.

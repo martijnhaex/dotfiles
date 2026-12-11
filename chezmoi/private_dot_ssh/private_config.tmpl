@@ -4,6 +4,6 @@ Host *
 
 Include ~/.colima/ssh_config
 
+{{ if eq .device "customer" -}}
 Include ~/.ssh/ABB/config
-Include ~/.ssh/LocalFoodWorks/config
-Include ~/.ssh/We+/config
+{{ end -}}

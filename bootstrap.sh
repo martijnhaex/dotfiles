@@ -56,6 +56,11 @@ echo "✅ Chezmoi is available."
 echo "🔧 Initializing chezmoi..."
 chezmoi --source="$PWD" init
 
+if [ -L "$HOME/.ssh" ]; then
+  echo "❌ ~/.ssh is a symlink. Replace it with a real directory, preserving its contents, before applying chezmoi." >&2
+  exit 1
+fi
+
 echo "🔧 Applying chezmoi configuration..."
 chezmoi --source="$PWD" apply --less-interactive
 if ! chezmoi --source="$PWD" cat "$HOME/Brewfile" | cmp -s - "$HOME/Brewfile"; then

@@ -1,1 +1,7 @@
 # Add target paths to exclude from chezmoi as configurations are migrated.
+{{ if ne .device "customer" -}}
+.ssh/ABB
+{{ end -}}
+{{ if ne .device "work" -}}
+.ssh/WildGoose
+{{ end -}}

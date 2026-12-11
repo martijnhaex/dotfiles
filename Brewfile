@@ -5,6 +5,7 @@ tap "snyk/tap", trusted: true
 
 # CLI tools
 brew "asdf" # Extendable version manager with support for Ruby, Node.js, Erlang & more
+brew "async-profiler" # Sampling CPU & HEAP profiler for Java using AsyncGetCallTrace + perf_events
 brew "azure-cli" # A cross-platform command-line tool for managing Azure resources with scripts or interactive commands
 brew "bat" # Clone of cat(1) with syntax highlighting and Git integration
 brew "cbc" # Mixed integer linear programming solver

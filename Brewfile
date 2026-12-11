@@ -1,4 +1,5 @@
 # Taps
+tap "chipmk/tap", trusted: true
 tap "sdkman/tap"
 tap "snyk/tap"
 

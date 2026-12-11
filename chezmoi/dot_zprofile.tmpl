@@ -1,0 +1,17 @@
+# Homebrew
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# The Fuck, programmatically correct mistyped console commands
+eval "$(thefuck --alias correct)"
+
+# Oh My Posh
+eval "$(oh-my-posh init zsh)"
+
+# SDKMAN
+export SDKMAN_DIR=$(brew --prefix sdkman-cli)/libexec
+[[ -s "${SDKMAN_DIR}/bin/sdkman-init.sh" ]] && source "${SDKMAN_DIR}/bin/sdkman-init.sh"
+
+{{ if has .device (list "personal" "work") -}}
+# Added by Toolbox App
+export PATH="$PATH:$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
+{{ end -}}

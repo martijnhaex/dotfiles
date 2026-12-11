@@ -26,7 +26,7 @@ The installer downloads the bootstrap script, which installs Homebrew, Git, and 
 
 ## Chezmoi migration
 
-The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, SSH configuration, 1Password SSH agent configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
+The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, `.zprofile`, SSH configuration, 1Password SSH agent configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
 
 Once chezmoi is installed, initialize its local configuration:
 
@@ -51,6 +51,8 @@ Chezmoi manages the existing general, ABB, and WildGoose public keys, but not pr
 The 1Password SSH agent configuration enables the Private vault on every device, the ABB vault on customer devices, and the Wild Goose vault on work devices. Edit `chezmoi/dot_config/1Password/ssh/agent.toml.tmpl` to change this. Stow ignores the 1Password directory, including any old or untracked files.
 
 The Ghostty configuration is managed from `chezmoi/dot_config/ghostty/config`. Stow ignores the Ghostty directory, including any old or untracked files.
+
+The `.zprofile` template adds JetBrains Toolbox scripts to `PATH` on personal and work devices only.
 
 The default configuration is stored in `~/.config/chezmoi/chezmoi.toml`; if `~/.config` is a Stow link into this repository, that file will physically reside in the repository and should remain untracked.
 

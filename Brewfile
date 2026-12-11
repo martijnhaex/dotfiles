@@ -55,6 +55,7 @@ brew "snyk" # Scans and monitors projects for security vulnerabilities
 brew "specify" # Toolkit to help you get started with Spec-Driven Development
 brew "sshpass" # Non-interactive SSH password auth
 brew "stow" # Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "structurizr" # Software architecture models as code
 brew "telnet" # User interface to the TELNET protocol
 brew "terraform" # Tool to build, change, and version infrastructure
 brew "thefuck" # Programmatically correct mistyped console commands

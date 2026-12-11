@@ -45,6 +45,7 @@ brew "opencode" # AI coding agent, built for the terminal
 brew "poppler" # PDF rendering library (based on the xpdf-3.0 code base)
 brew "pyenv" # Python version management
 brew "qemu" # Generic machine emulator and virtualizer
+brew "redocly-cli" # Your all-in-one OpenAPI utility
 brew "resvg" # SVG rendering tool and library
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "sdkman-cli" # Your reliable companion for effortlessly managing multiple Software Development Kits on Unix systems

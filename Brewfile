@@ -97,6 +97,7 @@ cask "slack" # Team communication and collaboration software
 cask "spotify" # Music streaming service
 cask "whatsapp" # Native desktop client for WhatsApp
 cask "visual-studio-code" # Microsoft Visual Studio Code, VS Code
+cask "visualvm" # All-in-One Java Troubleshooting Tool
 cask "zerotier-one" # Mesh VPN client
 
 # Mac App Store apps

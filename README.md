@@ -27,7 +27,25 @@ The installer downloads the bootstrap script, which installs Homebrew and Git if
 
 The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. This directory currently contains no managed configuration, so Stow remains the active manager. The Brewfile is unchanged in structure and applies to all machines; device-specific application choices can be added later.
 
-Once chezmoi is installed, inspect its current state without changing the home directory:
+Once chezmoi is installed, initialize its local configuration:
+
+```sh
+chezmoi --source="$HOME/dotfiles" init
+```
+
+Chezmoi detects the device from the Mac model and chip and stores it locally as `.device` for future templates:
+
+| Value | Device |
+| --- | --- |
+| `personal` | MacBook Pro M2 |
+| `work` | MacBook Pro M4 |
+| `customer` | MacBook Air M2 |
+
+An unrecognized device prompts for a selection, which is remembered on later runs. Run `chezmoi --source="$HOME/dotfiles" init --prompt` to select again on an unrecognized device. Known model-and-chip combinations are always detected automatically; this assumes no two devices with the same combination need different profiles.
+
+The default configuration is stored in `~/.config/chezmoi/chezmoi.toml`; if `~/.config` is a Stow link into this repository, that file will physically reside in the repository and should remain untracked.
+
+Inspect the current managed state without changing the home directory:
 
 ```sh
 chezmoi --source="$HOME/dotfiles" managed

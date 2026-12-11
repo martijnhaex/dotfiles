@@ -1,0 +1,22 @@
+{{- $devices := list "personal" "work" "customer" -}}
+{{- $device := "" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+    {{- $json := output "sh" "-c" `if result=$(system_profiler SPHardwareDataType -json); then printf '%s' "$result"; else echo "Could not detect Mac hardware; select a device manually." >&2; printf '{}'; fi` -}}
+    {{- $hardware := get (fromJson $json) "SPHardwareDataType" | default list -}}
+    {{- if $hardware -}}
+        {{- $model := get (index $hardware 0) "machine_name" | default "" -}}
+        {{- $chip := get (index $hardware 0) "chip_type" | default "" -}}
+        {{- if and (eq $model "MacBook Pro") (regexMatch "^Apple M2( Pro| Max| Ultra)?$" $chip) -}}
+            {{- $device = "personal" -}}
+        {{- else if and (eq $model "MacBook Pro") (regexMatch "^Apple M4( Pro| Max| Ultra)?$" $chip) -}}
+            {{- $device = "work" -}}
+        {{- else if and (eq $model "MacBook Air") (regexMatch "^Apple M2( Pro| Max| Ultra)?$" $chip) -}}
+            {{- $device = "customer" -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $device -}}
+    {{- $device = promptChoiceOnce . "device" "Which device is this" $devices -}}
+{{- end -}}
+[data]
+    device = {{ $device | quote }}

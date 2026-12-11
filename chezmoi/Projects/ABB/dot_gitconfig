@@ -1,0 +1,5 @@
+[user]
+    email = martijn.haex@be.abb.com
+
+[core]
+    sshCommand = "ssh -i ~/.ssh/ABB/id_rsa.pub"

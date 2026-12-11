@@ -10,7 +10,7 @@ Personal macOS dotfiles currently managed with [GNU Stow](https://www.gnu.org/so
 - Administrator access for Homebrew and applications that require it.
 - Sign in to the Mac App Store to install the apps listed in the Brewfile.
 - `~/dotfiles` must not already exist. Back up or move any existing dotfiles that conflict with the files in this repository; Stow will not overwrite them.
-- Review any existing `~/Brewfile`, `~/.ssh`, `~/.config/1Password/ssh/agent.toml`, and `~/.config/ghostty/config` configuration before installing; chezmoi may change them.
+1- Review any existing `~/Brewfile`, `~/.gitconfig`, `~/Work/ABB/Projects/.gitconfig`, `~/Work/WildGoose/Projects/.gitconfig`, `~/.ssh`, `~/.config/1Password/ssh/agent.toml`, and `~/.config/ghostty/config` configuration before installing; chezmoi may change them.
 
 ### Fresh install
 
@@ -26,7 +26,7 @@ The installer downloads the bootstrap script, which installs Homebrew, Git, and 
 
 ## Chezmoi migration
 
-The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, `.zprofile`, SSH configuration, 1Password SSH agent configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
+The `.chezmoiroot` file points chezmoi at the `chezmoi/` directory, separate from the existing Stow files. Chezmoi manages the Brewfile, `.gitconfig`, `.zprofile`, SSH configuration, 1Password SSH agent configuration, and Ghostty configuration; Stow manages the remaining dotfiles. The Brewfile template has shared sections and separate personal, work, and customer sections; all existing packages remain shared until moved.
 
 Once chezmoi is installed, initialize its local configuration:
 
@@ -47,6 +47,8 @@ An unrecognized device prompts for a selection, which is remembered on later run
 SSH files are selected by the existing device profile: personal includes no organization-specific files, work includes the WildGoose public key, and customer includes the ABB configuration and public key. To change the selection, update the conditions in `chezmoi/private_dot_ssh/private_config.tmpl` and the matching file exclusions in `chezmoi/.chezmoiignore`. Disabling an organization removes its include from the managed SSH config but does not delete previously installed files: remove unwanted files manually after reviewing them. WildGoose currently has no host configuration.
 
 Chezmoi manages the existing general, ABB, and WildGoose public keys, but not private keys, known hosts, or SSH agent sockets. Restore any private keys separately. The SSH configuration uses the 1Password agent and retains the Colima include.
+
+The Git configuration includes the chezmoi-managed ABB project config on customer devices and the WildGoose project config on work devices. Personal devices include neither. Changing devices does not delete previously installed project configs; remove unwanted files manually after reviewing them. Azure DevOps HTTPS authentication relies on an existing Git credential helper; credentials are not stored in this repository. Configure a helper separately if needed.
 
 The 1Password SSH agent configuration enables the Private vault on every device, the ABB vault on customer devices, and the Wild Goose vault on work devices. Edit `chezmoi/dot_config/1Password/ssh/agent.toml.tmpl` to change this. Stow ignores the 1Password directory, including any old or untracked files.
 

@@ -1,0 +1,16 @@
+[user]
+    name = Martijn Haex
+    email = martijntje_haex@hotmail.com
+
+[core]
+    autocrlf = input
+    sshCommand = "ssh -i ~/.ssh/id_ed25519.pub"
+
+{{ if eq .device "customer" -}}
+[includeIf "gitdir:~/Projects/ABB/"]
+    path = ~/Projects/ABB/.gitconfig
+{{ end -}}
+{{ if eq .device "work" -}}
+[includeIf "gitdir:~/Projects/WildGoose/"]
+    path = ~/Projects/WildGoose/.gitconfig
+{{ end -}}

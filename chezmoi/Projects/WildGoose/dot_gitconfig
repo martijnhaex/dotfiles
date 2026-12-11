@@ -1,0 +1,5 @@
+[user]
+    email = martijn.haex@wildgoose.be
+
+[core]
+    sshCommand = "ssh -i ~/.ssh/WildGoose/id_ed25519.pub"

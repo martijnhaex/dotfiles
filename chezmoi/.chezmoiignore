@@ -4,6 +4,7 @@
 .config/uv
 .gradle/gradle.properties
 .ssh/ABB
+configure-macos-remote-development.sh
 Projects/ABB
 {{ end -}}
 {{ if ne .device "work" -}}
